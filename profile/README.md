@@ -2,10 +2,12 @@
 
 # go-desktop
 
-**A map of one pure-Go ecosystem — 333 organisations, 874 public code repositories, no C anywhere.**
+**A map of one pure-Go ecosystem — 335 organisations, 892 public code repositories, no C anywhere.**
 
-This organisation holds no library. It holds the index — and the tool that
-generates it, so that no number on any of these pages is typed by hand.
+This organisation holds the index — and the tool that generates it, so that no
+number on any of these pages is typed by hand — and the thin cross-OS desktop-session
+facades over the per-OS organisations (go-macos, go-freedesktop, go-mswin), such as
+[`sessionwatch`](https://github.com/go-desktop/sessionwatch).
 
 Every library in the map is written in Go and compiled with `CGO_ENABLED=0`. That
 is not a stylistic preference: it is what makes one binary cross-compile to six
@@ -39,16 +41,16 @@ One widget toolkit, every surface it paints on, and the platform plumbing a real
 | --- | --- | --- |
 | [`go-gtk`](https://github.com/go-gtk) | 1 | GTK4 driven from pure Go over purego, CGO=0 — the Linux native-toolkit bridge for go-widgets, sibling of go-macos/objc. |
 | [`go-widgets`](https://github.com/go-widgets) | 26 | The widget toolkit and every surface it paints on: the painter seam, MVVM, a declarative skin engine, a terminal back-end, a native window on X11, Wayland, Cocoa and Win32, application lifecycle with a system tray, a real Android APK, and a desktop shell. |
-| [`go-freedesktop`](https://github.com/go-freedesktop) | 11 | freedesktop.org integration — .desktop entries, icon themes, shared MIME info, application associations, the menu tree, desktop notifications and Secret Service — over an owned X11 protocol core that also serves screen capture and the toolkit's window back-end. |
+| [`go-freedesktop`](https://github.com/go-freedesktop) | 12 | freedesktop.org integration — .desktop entries, icon themes, shared MIME info, application associations, the menu tree, desktop notifications and Secret Service — over an owned X11 protocol core that also serves screen capture and the toolkit's window back-end. |
 | [`go-icons`](https://github.com/go-icons) | 7 | Icon and logo packs as embedded pure-Go SVG data — Simple Icons brand marks, Devicon, Material and Seti file types, vscode-icons, and Iconoir. One repository per pack, so a program embeds the set it draws and not the other five; the drawing itself is go-gfx's `svg` package. |
 | [`go-appdirs`](https://github.com/go-appdirs) | 1 | Where a file belongs on the host: the durable per-user directory a program should write to, chosen per platform, for artefacts that must outlive a run and must never land inside a repository. |
 | [`go-thumbnail`](https://github.com/go-thumbnail) | 1 | The freedesktop Thumbnail Managing Standard cache. |
 | [`go-keyring`](https://github.com/go-keyring) | 1 | One secret store over macOS Keychain, Windows Credential Manager and Linux Secret Service — no cgo, no CLI exec. |
 | [`go-macos`](https://github.com/go-macos) | 33 | The macOS foundation, all of it CGO-free through purego: the shared Objective-C runtime bridge, real AppKit controls embedded in a Go-painted window, Keychain and Touch ID, notifications and menu-bar items, accessibility, global hotkeys, login items and launch agents, IOKit HID, DiskArbitration, hardware audio and video decode, ScreenCaptureKit capture, and virtual displays the desktop extends onto. |
-| [`go-mswin`](https://github.com/go-mswin) | 6 | The Windows foundation: Win32 bindings and WinRT interop on combase — peer of go-macos/objc — plus DXGI Desktop Duplication and GDI screen capture built on them. |
+| [`go-mswin`](https://github.com/go-mswin) | 7 | The Windows foundation: Win32 bindings and WinRT interop on combase — peer of go-macos/objc — plus DXGI Desktop Duplication and GDI screen capture built on them. |
 | [`wasmdesk`](https://github.com/wasmdesk) | 7 | A desktop in the browser — a Wayland-inspired compositor and window manager, a dock, a login portal, OCI app packaging and a coreutils suite. |
 | [`go-gnulinux`](https://github.com/go-gnulinux) | 2 | Linux's system interfaces in pure Go: hidraw and the authentication factors built on it — the Linux third of the platform layer, beside go-macos and go-mswin. |
-| [`go-authn`](https://github.com/go-authn) | 28 | Who somebody is, and what proves it — a federation's worth of identity in pure Go with no cgo: one directory model over a database, a file or LDAP, and the LDAP server that publishes it; Kerberos both ways, issuing tickets from that directory and accepting them where gokrb5 will not build; SAML as a service provider in RENATER or eduGAIN, and an OIDC provider in front of such a federation; the relying-party and token-verification halves of OpenID Connect; SSH user certificates on the GÉANT/EuroHPC CA profile with revocation lists distributed signed and expiring, beside X.509 CRLs; ACME and on-disk sources for a daemon's own TLS certificate; and the factors a policy asks for — a security key over FIDO CTAP, TOTP, WireGuard keys — with the rule that decides whether enough of them answered. |
+| [`go-authn`](https://github.com/go-authn) | 29 | Who somebody is, and what proves it — a federation's worth of identity in pure Go with no cgo: one directory model over a database, a file or LDAP, and the LDAP server that publishes it; Kerberos both ways, issuing tickets from that directory and accepting them where gokrb5 will not build; SAML as a service provider in RENATER or eduGAIN, and an OIDC provider in front of such a federation; the relying-party and token-verification halves of OpenID Connect; SSH user certificates on the GÉANT/EuroHPC CA profile with revocation lists distributed signed and expiring, beside X.509 CRLs; ACME and on-disk sources for a daemon's own TLS certificate; and the factors a policy asks for — a security key over FIDO CTAP, TOTP, WireGuard keys — with the rule that decides whether enough of them answered. |
 | [`go-aiquota`](https://github.com/go-aiquota) | 5 | A menu-bar application on the toolkit: AI usage quotas across several accounts, read through one go-plugin contract with a plugin per provider. |
 | [`go-aosp`](https://github.com/go-aosp) | 1 | The Android side of the platform layer: what a Java host hands a CGO-free Go payload — DNS servers, HOME, TMPDIR, XDG_CACHE_HOME — so a Go binary inside an APK finds its directories the way it finds them on a desktop. |
 
@@ -59,8 +61,8 @@ The 2D socle everything above draws through, and the pixels and frames it moves.
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
 | [`go-gfx`](https://github.com/go-gfx) | 7 | The shared 2D socle: an anti-aliased vector rasteriser, a raster surface, colour, geometry, resampling, and SVG to bitmap. |
-| [`go-images`](https://github.com/go-images) | 9 | Image processing at scikit-image scope, plus the decoders the standard library does not have or does differently: Photoshop PSD composites, and forks of image/gif, image/jpeg and image/png that upsample four-component chroma the way libjpeg does and can report what a truncated stream did decode, so a half-arrived picture still shows. And one that is not processing at all: depth from a single photograph, and the second eye synthesised from it. |
-| [`go-avkit`](https://github.com/go-avkit) | 9 | An audio/video toolkit: MP4/ISO-BMFF, Matroska/WebM and MPEG-TS onto one model, demuxed and muxed — and under it the bitstreams themselves, H.264 and H.265 read down to clause 8.2's picture order counts, VP8 and VP9, over the primitives they share rather than once per codec: RBSP and Exp-Golomb bit reading, NAL framing, and the boolean arithmetic decoder VP8 and VP9 have in common. |
+| [`go-images`](https://github.com/go-images) | 10 | Image processing at scikit-image scope, plus the decoders the standard library does not have or does differently: Photoshop PSD composites, and forks of image/gif, image/jpeg and image/png that upsample four-component chroma the way libjpeg does and can report what a truncated stream did decode, so a half-arrived picture still shows. And one that is not processing at all: depth from a single photograph, and the second eye synthesised from it. |
+| [`go-avkit`](https://github.com/go-avkit) | 12 | An audio/video toolkit: MP4/ISO-BMFF, Matroska/WebM and MPEG-TS onto one model, demuxed and muxed — and under it the bitstreams themselves, H.264 and H.265 read down to clause 8.2's picture order counts, VP8 and VP9, over the primitives they share rather than once per codec: RBSP and Exp-Golomb bit reading, NAL framing, and the boolean arithmetic decoder VP8 and VP9 have in common. |
 | [`go-streamkit`](https://github.com/go-streamkit) | 1 | Site-agnostic transport for streaming media: a retrying, rate-limited HTTP client, an HLS parser and an MPEG-DASH manifest reader. |
 | [`go-extractors`](https://github.com/go-extractors) | 1 | A plugin framework for media extractors — standalone plugin executables answer what is at a URL and what can be downloaded from it. |
 | [`go-xrkit`](https://github.com/go-xrkit) | 5 | XR glasses: head orientation, stereo frame packing, flat, equirectangular and fisheye projection, a 360° screen ribbon, a graded catalogue of what each headset can show — plus a player, a virtual desktop on the ribbon, and Android capture. |
@@ -110,7 +112,7 @@ Rendering a page without a browser, and carrying gRPC where gRPC does not go.
 
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
-| [`go-webengine`](https://github.com/go-webengine) | 4 | A headless web engine: HTML and CSS laid out and painted to an image, with no Chromium — plus a service that streams those frames to a thin client. |
+| [`go-webengine`](https://github.com/go-webengine) | 5 | A headless web engine: HTML and CSS laid out and painted to an image, with no Chromium — plus a service that streams those frames to a thin client. |
 | [`go-browserhttp`](https://github.com/go-browserhttp) | 3 | An http.Client that presents a Chrome TLS fingerprint. |
 | [`go-lsp-bridge`](https://github.com/go-lsp-bridge) | 1 | A WebSocket-to-stdio bridge for JSON-RPC language-server traffic. |
 | [`grpc-transports`](https://github.com/grpc-transports) | 6 | gRPC where it is not supposed to go: over SSH, WireGuard, vsock, WebSocket and WebRTC. |
@@ -133,7 +135,7 @@ Other languages' runtimes, written in pure Go so they embed in a Go program and 
 | --- | --- | --- |
 | [`go-embedded-ruby`](https://github.com/go-embedded-ruby) | 1 | The Ruby virtual machine — YARV bytecode, the object model, the core library, and the rbgo interpreter. |
 | [`go-embedded-julia`](https://github.com/go-embedded-julia) | 1 | A Julia interpreter in pure Go, embeddable and WebAssembly-ready. |
-| [`go-embedded-r`](https://github.com/go-embedded-r) | 2 | An embeddable R interpreter in pure Go, checked against GNU R 4.6.2 by an oracle harness rather than against itself. |
+| [`go-embedded-r`](https://github.com/go-embedded-r) | 3 | An embeddable R interpreter in pure Go, checked against GNU R 4.6.2 by an oracle harness rather than against itself. |
 | [`go-embedded-c`](https://github.com/go-embedded-c) | 1 | C in pure Go: an oracle harness and a C-to-wasm32 compiler, so a notebook cell can hold C. |
 | [`go-composites`](https://github.com/go-composites) | 31 | Ruby's numeric tower, collections, time and dates as composition-oriented building blocks: Result-based, Null-Object, never nil. |
 | [`go-ruby-widgets`](https://github.com/go-ruby-widgets) | 3 | MVVM, widgets and a terminal toolkit, addressable from Ruby. |
@@ -180,9 +182,9 @@ From a block device to a mounted filesystem, without a C library anywhere.
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
 | [`go-volumes`](https://github.com/go-volumes) | 9 | The block layer — a device contract, NBD, pools, replicas, S3, an OCI image as a block device, GPT and MBR, and parse-hardening guards. |
-| [`go-filesystems`](https://github.com/go-filesystems) | 40 | One Filesystem interface, and everything that can sit on either side of it. Underneath, the formats: ext4, xfs, btrfs, zfs, apfs, ntfs, exfat, fat32, ffs, ufs, hfsplus, iso9660, squashfs, UEFI variables, a blkid-style prober — and archives read as filesystems rather than unpacked, cab, cpio, rar, rpm, 7z (which also writes), xar and WARC, with one extractor that sniffs the format from the bytes and follows multi-volume sets. Above it, the servers that export any of them — NFSv3, SMB2, SFTP, WebDAV and an S3 object API — so an image is mounted by the host instead of only read by a program. And between the two: a host directory confined with os.Root, a read-only filesystem made writable through a spool, and the same filesystem served across a connection. |
+| [`go-filesystems`](https://github.com/go-filesystems) | 41 | One Filesystem interface, and everything that can sit on either side of it. Underneath, the formats: ext4, xfs, btrfs, zfs, apfs, ntfs, exfat, fat32, ffs, ufs, hfsplus, iso9660, squashfs, UEFI variables, a blkid-style prober — and archives read as filesystems rather than unpacked, cab, cpio, rar, rpm, 7z (which also writes), xar and WARC, with one extractor that sniffs the format from the bytes and follows multi-volume sets. Above it, the servers that export any of them — NFSv3, SMB2, SFTP, WebDAV and an S3 object API — so an image is mounted by the host instead of only read by a program. And between the two: a host directory confined with os.Root, a read-only filesystem made writable through a spool, and the same filesystem served across a connection. |
 | [`go-diskimages`](https://github.com/go-diskimages) | 6 | Disk-image formats: qcow2, raw, dmg, tart-oci, in either direction. |
-| [`go-fileshare`](https://github.com/go-fileshare) | 5 | The product go-filesystems' servers make possible: one configuration and one binary sharing a disk image over SMB, NFS, WebDAV and SFTP, with an OIDC portal, per-server tokens, a file explorer and an admin console across many servers. |
+| [`go-fileshare`](https://github.com/go-fileshare) | 6 | The product go-filesystems' servers make possible: one configuration and one binary sharing a disk image over SMB, NFS, WebDAV and SFTP, with an OIDC portal, per-server tokens, a file explorer and an admin console across many servers. |
 | [`go-fsctl`](https://github.com/go-fsctl) | 7 | Linux kernel ioctl wrappers — zfs, btrfs, loop, device-mapper, block, copy-on-write clones. |
 | [`go-fde`](https://github.com/go-fde) | 7 | Full-disk encryption: LUKS, APFS, and the plumbing that opens them. |
 | [`go-encryptions`](https://github.com/go-encryptions) | 15 | The modes underneath: CCM, XTS, ZFS crypto. |
@@ -200,7 +202,7 @@ What runs before the kernel, and how you prove what ran.
 | [`cloud-boot`](https://github.com/cloud-boot) | 11 | Booting the machine: a TamaGo UEFI payload, a pure-UEFI loader that finds the distro kernel at runtime, a unified kernel image, an init, kernels, ISOs, a virtio-net driver, SEV-SNP attestation, and Windows boot-manager test infrastructure. Two of its repositories are neither bootloader nor kernel but the TinyGo runtime files without which GOARCH=riscv64 and GOARCH=loong64 cannot produce a baremetal UEFI binary at all — the prerequisite, kept where it is needed rather than waited on upstream. |
 | [`nano-container-linux`](https://github.com/nano-container-linux) | 7 | A minimal container host — OCI initrd and PXE boot, a DNS daemon, an OpenPubKey agent. |
 | [`go-redfish`](https://github.com/go-redfish) | 1 | A self-contained client for the DMTF Redfish API of a server's BMC, reading what a node draws out of band. |
-| [`go-binfmt`](https://github.com/go-binfmt) | 2 | The executable formats around a firmware image: ELF to flat binary, Motorola SREC, Intel HEX and U-Boot uImage, and a pure-Go patchelf that reads and edits an ELF's interpreter, RPATH/RUNPATH and DT_NEEDED. |
+| [`go-binfmt`](https://github.com/go-binfmt) | 3 | The executable formats around a firmware image: ELF to flat binary, Motorola SREC, Intel HEX and U-Boot uImage, and a pure-Go patchelf that reads and edits an ELF's interpreter, RPATH/RUNPATH and DT_NEEDED. |
 
 ## Packaging & supply chain
 
@@ -211,6 +213,7 @@ Building every dependency from source, signing it, and saying where it came from
 | [`go-zpkg`](https://github.com/go-zpkg) | 8 | A pure-Go package manager: the installer, the bottle builder, the recipe builder, and the CI factory that publishes signed bottles. Formerly go-pkgx; the organisation was renamed and its repositories transferred, so `pkgx` became `zpkgx` and the store moved from ~/.pkgx to ~/.zpkg. |
 | [`go-attest`](https://github.com/go-attest) | 2 | SPDX and CycloneDX SBOMs, SLSA provenance, and Ed25519 signing that is minisign- and cosign-interoperable from one keypair. |
 | [`go-versions`](https://github.com/go-versions) | 1 | Loose, pkgx-compatible semantic versions and ranges, CalVer included. |
+| [`go-hamadryad`](https://github.com/go-hamadryad) | 1 | A drop-in, API-compatible substitute for spf13/cobra whose command tree is built at compile time. |
 | [`go-gitsafe`](https://github.com/go-gitsafe) | 1 | Guards on what leaves a machine: a global git hook that refuses a credential in a remote URL and a write to the branch pull requests land on, a credential helper that never lets a token reach a command line, and a scope checker that reads a token's powers without printing it. |
 
 ## Virtualisation, cloud & network
@@ -219,13 +222,14 @@ microVMs, guest drivers, supervision, coordination and the network between them.
 
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
+| [`go-raftkit`](https://github.com/go-raftkit) | 1 | Pure-Go building blocks for Raft replicated state machines, built on hashicorp/raft. |
 | [`openweft`](https://github.com/openweft) | 71 | weft — a Go-native microVM cloud: drivers, network, block storage, HA services, runners, clients, native apps, and the loom editor built on it. |
 | [`go-virtio`](https://github.com/go-virtio) | 14 | Guest virtio drivers: net, blk, gpu with virgl and Venus, console, rng, vsock, balloon, fs, sound, input. |
 | [`go-proc`](https://github.com/go-proc) | 2 | A PID-1 subreaper and process supervisor, and the restart state machine that decides when to try again. |
 | [`go-coord`](https://github.com/go-coord) | 1 | Cross-host coordination on etcd v3: host liveness, watches, leader election. |
 | [`go-net-dhcp`](https://github.com/go-net-dhcp) | 1 | A dependency-free DHCPv4 server library. |
 | [`go-net-health`](https://github.com/go-net-health) | 2 | Active health probes — stateless TCP and HTTP checks folded into a rolling verdict. |
-| [`cloud-pool-managers`](https://github.com/cloud-pool-managers) | 1 | VM pool management. |
+| [`cloud-pool-managers`](https://github.com/cloud-pool-managers) | 3 | VM pool management. |
 | [`claimward`](https://github.com/claimward) | 6 | A WireGuard VPN with OIDC: the server, the client, and desktop apps for macOS, Linux and Windows. |
 | [`go-wasmcontainers`](https://github.com/go-wasmcontainers) | 9 | A container engine for WASI workloads, speaking the Docker Engine API: the engine, a Containerfile builder, Compose, a terminal playground, a dashboard, a classroom relay, and GPU access through wasi-nn and wasi:webgpu. |
 | [`go-supervise`](https://github.com/go-supervise) | 1 | A cross-platform service supervisor for Linux, macOS and Windows, beside go-proc's PID-1 half. At design stage: the layered configuration compiles to a resolved plan or a typed refusal, and nothing is supervised yet. |
@@ -236,7 +240,7 @@ Hosting Git itself: the wire protocol underneath, the forge around it, and the C
 
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
-| [`go-vcs`](https://github.com/go-vcs) | 4 | A light, secure Git forge — hosting, web UI, admin gRPC, Actions runners through GARM — standing on an owned implementation of the Git wire protocol v2 and pack files, fuzzed and measured against git itself, with a workflow engine that speaks the gitea-runner protocol and a local agent-facing daemon. |
+| [`go-vcs`](https://github.com/go-vcs) | 5 | A light, secure Git forge — hosting, web UI, admin gRPC, Actions runners through GARM — standing on an owned implementation of the Git wire protocol v2 and pack files, fuzzed and measured against git itself, with a workflow engine that speaks the gitea-runner protocol and a local agent-facing daemon. |
 
 ## LLM serving
 
@@ -305,7 +309,7 @@ The one thing this organisation does hold: the tool that generates every page he
 
 | Organisation | Repos | What it holds |
 | --- | --- | --- |
-| [`go-desktop`](https://github.com/go-desktop) | 1 | The generator. It reads the live GitHub organisation list and reconciles it against a curated classification, then writes the landing configuration, the family pages, the gem list and this profile. The reconciliation is the point: an organisation that holds code but is in no family fails the build, so the index cannot quietly omit something that exists. |
+| [`go-desktop`](https://github.com/go-desktop) | 2 | The ecosystem map, its generator, and the thin cross-OS desktop-session facades over the per-OS organisations (go-macos, go-freedesktop, go-mswin): sessionwatch gives one API for lock, unlock, sleep, resume and shutdown events on macOS, Linux and Windows. The generator reads the live GitHub organisation list and reconciles it against a curated classification, then writes the landing configuration, the family pages, the gem list and this profile. The reconciliation is the point: an organisation that holds code but is in no family fails the build, so the index cannot quietly omit something that exists. |
 
 ## The workshop
 
