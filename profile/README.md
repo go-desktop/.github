@@ -2,7 +2,7 @@
 
 # go-desktop
 
-**A map of one pure-Go ecosystem — 336 organisations, 926 public code repositories, no C anywhere.**
+**A map of one pure-Go ecosystem — 337 organisations, 927 public code repositories, no C anywhere.**
 
 This organisation holds the index — and the tool that generates it, so that no
 number on any of these pages is typed by hand — and the thin cross-OS desktop-session
@@ -201,7 +201,7 @@ What runs before the kernel, and how you prove what ran.
 | [`go-coff`](https://github.com/go-coff) | 4 | PE/COFF for UEFI — an object-to-EFI linker, a signing and conversion CLI, and a self-extracting EFI packer. |
 | [`go-bootloaders`](https://github.com/go-bootloaders) | 2 | GRUB and systemd-boot tooling, composed on the storage, UEFI and TPM stacks rather than reimplementing them. |
 | [`cloud-boot`](https://github.com/cloud-boot) | 14 | Booting the machine: a TamaGo UEFI payload, a pure-UEFI loader that finds the distro kernel at runtime, a unified kernel image, an init, kernels, ISOs, a virtio-net driver, SEV-SNP attestation, and Windows boot-manager test infrastructure. Then its first boot: a pure-Go guest agent meant to replace cloud-init, which supports OpenBSD today, and a bounded HCL2 evaluator. Two of its repositories are neither bootloader nor kernel but the TinyGo runtime files without which GOARCH=riscv64 and GOARCH=loong64 cannot produce a baremetal UEFI binary at all — the prerequisite, kept where it is needed rather than waited on upstream. |
-| [`nano-container-linux`](https://github.com/nano-container-linux) | 7 | A minimal container host — OCI initrd and PXE boot, a DNS daemon, an OpenPubKey agent. |
+| [`nano-container-linux`](https://github.com/nano-container-linux) | 4 | A minimal container host — OCI initrd and PXE boot, an OpenPubKey agent. |
 | [`go-redfish`](https://github.com/go-redfish) | 1 | A self-contained client for the DMTF Redfish API of a server's BMC, reading what a node draws out of band. |
 | [`go-binfmt`](https://github.com/go-binfmt) | 3 | The executable formats around a firmware image: ELF to flat binary, Motorola SREC, Intel HEX and U-Boot uImage, and a pure-Go patchelf that reads and edits an ELF's interpreter, RPATH/RUNPATH and DT_NEEDED. |
 
@@ -229,6 +229,7 @@ microVMs, guest drivers, supervision, coordination and the network between them.
 | [`go-proc`](https://github.com/go-proc) | 2 | A PID-1 subreaper and process supervisor, and the restart state machine that decides when to try again. |
 | [`go-coord`](https://github.com/go-coord) | 1 | Cross-host coordination on etcd v3: host liveness, watches, leader election. |
 | [`go-net-dhcp`](https://github.com/go-net-dhcp) | 1 | A dependency-free DHCPv4 server library. |
+| [`go-net-dns`](https://github.com/go-net-dns) | 4 | DNS: a server configured in HCL, its command-line client and the library they share, and a library that validates and normalises host and service names per the RFCs. |
 | [`go-net-health`](https://github.com/go-net-health) | 2 | Active health probes — stateless TCP and HTTP checks folded into a rolling verdict. |
 | [`cloud-pool-managers`](https://github.com/cloud-pool-managers) | 4 | VM pool management; and, separately, the GARM providers that run ephemeral CI runners, on OpenStack instances or as macOS Tart VMs over SSH. |
 | [`claimward`](https://github.com/claimward) | 6 | A WireGuard VPN with OIDC: the server, the client, and desktop apps for macOS, Linux and Windows. |
